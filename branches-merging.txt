@@ -1,0 +1,29 @@
+git branch
+  - Retorna a lista de todas as branches disponíveis e mostra em qual você está
+
+git branch "nome da branch"
+  - Cria uma nova branch, mas não muda para ela automaticamente.
+***CRIAR UMA BRANCH NOVA NÃO CRIA ALGO DO 0, CRIA A SEQUENCIA DO QUE JÁ EXISTIA MAS EM UMA LINHA DO TEMPO DIFERENTE*** Por isso o histórico de commits fica salvo!
+
+git switch "nome da branch"
+  - Altera para a branch desejada ***(após o primeiro commit, ela fica com todo histórico de logs da branch master)***
+
+git checkout -b "nome da branch" - Forma mais antiga
+  - Cria uma nova branch e já muda para ela
+
+git switch -c "nome da branch - Forma mais atual
+  - Cria uma nova branch e já muda para ela
+
+git branch -d "nome da branch  ***RECOMENDADO ESTAR NA MASTER/MAIN PARA DELETAR OUTRA BRANCH***
+  - Deleta a branch selecionada. Se tentar deletar uma branch com commits não mergeados, o Git ira passaruma informação de segurança!
+  - ***Se fizer o comando com -D "maiúsculo", ele vai deletar a branch de maneira forçada***
+
+git merge "nome da branch que será mergeada"
+  - Se você está na branch master, a branch do comando acima será mergeada para a master
+  - Ao executar o comando, o git pede para você deixar uma mensagem no merge e sugere uma, é necessário confirmar e fechar o arquivo.
+  - Após o merge, a branch não some sozinha, é necessário deleta-la
+  - Para resolver conflitos de merge, é necessário escolher qual parte do arquivo será mergeada e apagar a outra, identificadas no arquivo como HEAD (onde voce está, geralmente a branch master), e o nome da branch a ser mergeada.
+  - Após resolver os conflitos, é necessário realizar o git add no arquivo e o git commit pra confirmar o merge (Se corrigir pelo vscode também)
+  - Quando há conflitos, no vscode o arquivo fica em vermelho e pode ser modificado no Source Control, na parte de Merge Changes.
+  - Pelo conflito no arquivo existem opções pra se escolher, o que facilita na hora de resolver conflitos. A opção Accept Both Changes, coloca uma alteração embaixo da outra
+  - No vscode há setas no canto superior direito para alternar entre os conflitos.

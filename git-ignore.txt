@@ -1,0 +1,11 @@
+Atua sob os arquivos Untracked, os arquivos que já foram adicionados ao repositório do git não são afetados pelas regras de exclusão
+Para remover os arquivos já adicionados, use o comando rm --cached "nome do arquivo"
+O git ignore faz parte do repositório git, é isso que permite compartilhar as regras de exclusão com outros colaboradores do projeto
+O git ignore pode estar na raiz do repositório ou em sub pastas, se estiver na raiz do repositório, funciona para todo o repositório, se estiver em uma outra pasta, funciona apenas para ela e suas sub pastas
+O git ignore pode conter comentários (#)
+Pode conter linhas em branco, para melhorar a leitura
+A ordem das regras de exclusão importa, são avaliadas de cima pra baixo
+Regras especificas devem vir antes das regras mais gerais
+O git ignore não consegue ler o conteúdo de um arquivo, apenas o nome do arquivos e pastas
+
+Para criar um gitignore que tenha efeito sobre seus arquivos após o git init, não se pode fazer nenhum add ou commit

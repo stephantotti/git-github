@@ -1,0 +1,11 @@
+{
+  "name": "vendor-package",
+  "version": "1.0.0",
+  "description": "Vendor package",
+  "type": "library",
+  "autoload": {
+    "psr-4": {
+      "Vendor\\Package\\": "src/"
+    }
+  }
+}

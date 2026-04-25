@@ -1,0 +1,17 @@
+Para alterar um repositório de público para privado
+  - Settings dentro do seu repositório > Scroll até o final da página > Danger Zone > Change Visibility
+  - Talvez seja necessário confirmar a alteração por e-mail
+
+Definir a branch padrão pelo Github (não precisa ser a main/master)
+  - Settings > General > Default Branch > Switch to another branch
+
+Gestão de branches, eliminar e renomear no Github
+  - Dentro do repositório > Branches > ícones na linha das branches // As alterações podem demorar um pouco para acontecer
+  - Após mudar algo no repositório remoto, é necessario fazer um git fetch localmente
+
+O Behind/Ahead no Github se refere ao número de commits em relação a branch principal (main)
+
+Como restringir ações em branches no Github utilizando o Branch Protection Rules
+  - Settings dentro do seu repositório > Branches > Branch Protection Rules > Add Ruleset (classic or advanced) > escreve o nome da branch a ser protegida > Marca as boxes das opções que você deseja.
+
+chave gpg = autenticação

@@ -1,0 +1,18 @@
+Issues = São tarefas, bugs ou discussões abertas em um repositório. Funcionam como um sistema de rastreamento: você cria uma issue para reportar um problema, sugerir uma funcionalidade ou registrar qualquer trabalho a ser feito.
+Cada issue pode ter título, descrição, labels, responsáveis e comentários.
+
+Milestones = São agrupamentos de issues com um objetivo em comum e, opcionalmente, uma data limite. Funcionam como "metas" ou "versões".
+Você cria um milestone (ex: v1.0 ou Sprint3), associa issues a ele e acompanha o progresso pelo percentual de issues completadas.
+
+Para criar um Issue:
+Issue > New Issue > Colocar título e descrição.
+A direita da tela é possível escolher quem será o responsável por resolver o Issue, as labels, a qual projeto e a qual milestone o issue está associado.
+
+Para criar um Milestones
+Milestones > New Milestone > Escolher título, data(para finalizar) e descrição.
+Você seleciona os Issues, clica em milestone e seleciona em qual quer adicionar os issues, A partir dai eles ficam atrelados.
+
+É possível criar um issue a partir de um commit pela console mesmo. Clicar nos ... ao lado esquerdo da linha com o problema encontrado "add new issue"
+É possível criar um issue a partir de um pull request também. Clica no pull request, depois em files changed, e em view file. Clicar nos ... ao lado esquerdo da llinha com o problema encontrado.
+
+Não é normal apagar issues, apenas fechá-los, mas caso precise, apenas o administrador consegue apagar.

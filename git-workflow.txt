@@ -1,0 +1,44 @@
+Git Workflow
+É o modo como estão organizadas as branches e as operações em um repositório
+Ajudam a definir o fluxo de trabalho da equipe
+Existem vários fluxos que podem ser utilizados
+Cada fluxo tem suas vantagens e desvantagens
+
+Todos os modelos abaixo tem imagens ilustrativas no curso!
+
+
+Trunk-based Development
+ - Branch única principal (main ou master)
+ - Integração muito frequente
+ - Branches de curta duração
+ - Introdução de feature flags no código
+ - Conflitos menos frequentes
+ - CI/CD permanente
+
+Feature Branching
+ - Branch Main ou Master intocável
+ - Cada funcionalidade tem sua branch 
+ - Pull Request são a chave para a fusão (é o principal que diferencia do Trunk-based Development)
+ - A branch principal tem menos bugs de código
+ - Pode necessitar de operações de consolidação de main para feature branches
+ - Vários programadores podem estar a desenvolver separadamente
+
+GitFlow
+ - Isolamento total com desenvolvimento em paralelo
+ - Branches com nomes padronizados
+ - Mais rastravel através do uso de tags
+ - Metodologia ideal para lançamentos programados
+ - Pode ser substituido pelo GitHub Flow
+ - Caracterizado pelo nome das branches categorizados
+
+GitHub Flow
+ - É uma versão do gitflow simplificada
+ - Não pressupõe a existencia de branches de release
+ - Ideal para equipes pequenas
+ - Pull requests são feitos diretamente para a master
+ - Feature Branches são criadas diretamente a partir da master
+
+GitLab Flow
+ - É uma versão do github flow com branches de ambiente (Um dos modelos mais usados)
+ - Preve a existencia de branches de development (main), pré-produção e produção
+ - Modelo ideal para se trabalhar com grandes clientes (empresas), onde a aprovação de funcionalidades pode ser complicada

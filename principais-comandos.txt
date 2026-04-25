@@ -1,0 +1,93 @@
+git config --list --global (pode ser --local)
+  - Lista  as credenciais de configurações globais (utilizadas pelo git ao realizar um commmit)
+
+git config --global user.name "Stephan Totti"
+git config --global user.email "stephan_totti@hotmail.com"
+
+A primeira coisa a se fazer após configurar seu usuário global é iniciar um repositório local.  
+  - git init
+Ao fazer isso é criado a branch master/main e uma pasta oculta chamada .git (não recomendado mexer nela) - No VSCode após o comando, os arquivos dentro do repositório local ficaram verdes!
+
+O "U" na frente dos arquivos significa Untracked, que o git ainda nao reconheceu.
+O "A" é de added, após o git add, ele fica na stagging area, pronto para o Commit
+O "M" é de modified, significa que o git já conhecia o arquivo e ele foi modificado
+
+Untracked -> git add. -> Stagging Area - > Commit
+
+git status
+  - Nos permite ver o estado atual do nosso repositório
+
+git add
+  - Pode ser usado junto com o nome do arquivo desejado, ou git add . que significa adicionar todos os itens da pasta. 
+
+git reset ". ou nome do arquivo"
+  - Retira os arquivos da stagging area e os coloca de volta como Untracked, também funciona com o nome do arquivo ou .
+  HEAD = Indica o commit que você está trabalhando ou a partir do commit. 
+
+git restore ". ou nome do arquivo"
+  - Retira todas as alterações feitas nos arquivos
+
+git restore --staged "nome do arquivo ou ."
+  - Forma mais moderna de se fazer o git reset, mas só funciona após o primeiro commit
+
+git commit
+  - É o ato de salvar as alterações feitas nos arquivos no repositório do git (.git), um snapshot do estado atual do projeto. A princípio é salvo na branch master/main
+  - É necessário adicionar uma mensagem ao realizar o commit, se começar com # ou for uma mensagem vazia, o commit não será feito. -m "mensagem"
+  - Todo commit fica representado por um código hash único. EX e3032b6
+  - Após o commit será informado um número de inserções = número de linhas somando todos os arquivos commitados.
+
+git commit -am "mensagem" ou git add . && git commit -m "mensagem"
+  - Já faz o git add junto com a mensagem do commit
+
+git commit --amend -m "mensagem"
+  - Muda a mensagem do commit, caso tenha escrito errado. (Funciona apenas para o commit mais recente)
+
+git log
+  - Mostra o histórico detalhado dos commits que você tem em seu projeto, sempre do mais recente até o mais antigo
+  - No log do histórico, também cada commit apresenta um código hash
+  - Se o log estiver muito grande é necessário navegar utilizando setas, e a tecla "Q" para sair depois. ":" indica que precisa usar o scroll pra avançar
+
+git log --oneline
+  - Simplifica a saída em uma linha
+
+git log --graph
+  - Apresenta o histórico de forma mais detalhada, com marcadores, ideal pra quando trabalhar com duas branches no mesmo projeto
+
+git chechout "código hash do commit"
+  - Volta para o commit selecionado (git switch --detach "número da hash" também funciona e é um comando mais moderno)
+  - Após isso, você entra no modo "detached HEAD", ou seja, desligado da branch principal, as alterações não serão aplicadas a nenhuma branch
+  - Mas se der um git log --all, aparecem todos os commits, eles não desapareceram por que você voltou até um commit mais antigo
+  - Após esse procedimento, é visivelmente facil de identificar o HEAD no commit que você foi, e o master no commit mais recente (ou git log --oneline --all)
+
+git stash
+  - Salva as alterações em um stash (index), para poder mudar de branch.
+git stash list
+stash@{0}: WIP on master: 232bef1 Adicionar o git ignore
+
+git stash apply "index do stash"
+  - Recupera o conteúdo do git stash, se não colocar nada é o stash com index 0
+
+git stash drop "index do stash"
+  - Remove a stash salva, e o index vai subindo o número da sequencia. Ex: Se apagar o index 0, o index 1 recebe o valor 0.
+
+***IMPORTANTE***
+  - O terceiro item do VSCode se chama Source Control, por la se compara os commits (a esquerda o último commit, e a direita o que foi adicionado e ainda não commitado)
+git diff "nome do arquivo"
+  - Mostra a mesma coisa do Source Control, mas em output do comando
+git diff "hash de um commit"
+  - Mostra as diferenças do commit atual, com um especifico do histórico
+git diff "hash" "hash"
+  - Mostra as diferenças entre dois commits específicos.
+git diff "branch" "branch"
+  - Mostra as diferenças entre duas branches (recomendado criar um pull request)
+  - No pull request no GitHub selecionar na ordem: Base: Branch que receberá as alterações, Compare: Branch com as alterações, na exibição segue o mesmo padrão, na esquerda a branch de Base, na direita a branch de Compare.
+
+Pull Request:
+  - Solicita-se um pull request quando se quer fazer um merge entre duas branches, pois é necessário o Code Review (não precisa ser necessariamente para a branch main)
+  - Sempre nomear o pull request com base no que está sendo feito, isso é uma boa prática.
+  - Na descrição do pull request, se faz uma escrita em MarkDown, necessário clicar em review para ver como será exibido. Também é possível adicionar imagens.
+  - Dentro de um mesmo pull request, pode existir inúmeros commits, que podem ser marcados (check) como revisados.
+  - Após o pull request e o merge, é necessário realizar um git pull para sincronizar as mudanças com o repositório local.
+ 
+Draft Pull Request:
+  - Não pode ser mergeado enquanto não estiver marcado como pronto para o Review.

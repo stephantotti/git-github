@@ -1,0 +1,74 @@
+git "nome do comando" -hash
+  - A forma que o git disponibiliza inúmeras opções de ajuda para o comando.
+  - se usar o --help, o browser vai abrir a documentação oficial
+
+Para eliminar um repositório local, se apaga a pasta .git e a forma mais fácil e correta de fazer isso é com o comand:
+rm -rf .git
+
+git init --initial-branch="nome da branch" // -b também funcional
+  - Inicia um repositório em uma branch customizada
+
+git add -i (modo interativo)
+  - Não muito útil, mas voce escolhe opções para o comando.
+
+git add --patch "nome do arquivo" // -p também funciona
+  - Forma de adicionar partes de um arquivo modificado (tem varias letras no final do arquivo, cada uma com um significado. Ex: quit, add, no)
+  - Raramente utilizado no dia a dia
+
+git clean --dry-run // -n também funciona
+  - Mostra os arquivos não rastreados que voce apagaria caso usasse o git clean
+git clean -f
+  - Apaga os arquivos não rastreados
+
+git shortlog 
+  - Mostra os commits separados por autor (user do github)
+git shortlog -s (sumário) -n (number)
+  - Mostra o mesmo que o comando acima mas de forma resumida e em ordem de user com maior número de commits para o menor
+
+git log "nome de uma branch".."nome de outra branch"
+  - Compara histórico entre branches, qual commit foi feito em qual branch
+
+git merge_base "nome da branch 1" "nome da branch 2"
+  - Retorna uma hash que ao procura-lá no git log --oneline, mostra em qual commit as branches se iniciaram.
+
+git commit -m "mensagem" -q (quiet)
+  - Não gera nenhum output
+
+git reset --soft "hash de um commit"
+  - Volta até o commit desejado do histórico e apaga os mais recentes, mas o conteúdo não é apagado, volta pra stagging area
+
+git reset --mixed "hash do commit"
+  - Volta até o commit desejado do histórico e apaga os mais recentes, mas o conteúdo não é apagado, volta a ser untracked
+
+git reset --hard "hash do commit"
+  -  Volta até o commit desejado do histórico e apaga os mais recentes, e todos os arquivos que estavam no commit serão apagados
+
+git reflog
+  - Mostra o histórico de todos os commits, inclusive os apagados pelo --hard
+  - Após isso você escolhe o commit que quer recuperar, seleciona a hash e usa o comando git reset --hard "hash do commit"
+
+git checkout HEAD~"número do commit" no --oneline"
+  - Muda para o commit selecionado usando o HEAD
+
+git config --global core.editor "editor"
+  - Configura o editor de texto que o git usará (no site oficial do git tem a lista de editores e como configura-los)
+  - Importante para usar o Git Rebase Interativo
+
+git config --global unset core.editor
+  - Retira a configuração do editor de texto antes selecionado
+
+git rebase -i "hash do commit que marca que o primeiro acima irá se juntar com todos acima dele" // se chama squash o método
+  - Combina multiplos commits em um único commit (bom pra reduzir a quantidade de commits no histórico)
+
+pick = quero que o commit faça parte do histórico
+reword = permite que a mensagem seja editada
+squash = usar o commit mas juntá-lo ao commit anterior (sempre o mais antigo)
+drop = remover o commit
+Todas as opções aparecem no editor de arquivos
+
+git cherry-pick "hash do commit"
+  - Selecionar commits específicos de uma branch específica e aplica-los a uma outra branch
+  - Você vai até a branch que tem o commit desejado, copia o código hash, volta pra branch que vai receber o commit e executa o comando
+
+git checkout -b "nome da nova branch" "hash do commit usado como base"
+  - Cria uma nova branch a partir de um commit escolhido.

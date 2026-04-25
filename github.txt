@@ -1,0 +1,89 @@
+No github, create repository ou create project é a mesma coisa.
+Ao criar um repositório, além do nome, também se escolhe se será público ou privado, se vai adicionar um arquivo ReadMe, um .gitignore e alguma licença.
+
+Após criar o repositório, dentro dele:
+
+Code = Onde fica o seu código fonte
+Issues = Sistema de gestão de tarefas e bugs do repositório
+Pull Request = Sistema de revisão e integração de código entre Branches e Forks
+Actions = Sistema de automação de tarefas e workflows, muito utilizado em pipelines de CI/CD
+Projetos = Sistema de gestão de projetos
+Wiki = Sistema de documentação do repositório
+Security = Sistema de analise e vulnerabilidades do próprio repositório.
+Insights = Informa estatisticas e analises sobre o repositório
+Configurações = Gerenciamento de configurações do seu repositório
+
+FORK = Uma cópia independente de um repositório na sua conta do GitHub. Ele permite que você faça alterações no código sem afetar o projeto original.
+É muito usado para contribuir com projetos de outras pessoas, você faz as mudanças no seu fork e depois propõe a integração via pull request.
+
+***IMPORTANTE***
+O link do seu repositório para fazer clonagem é sempre github/nome do user/nome do repositorio.git
+
+Para apagar um repositório, navegue até o final da página e encontre a "Danger Zone", a opção estará lá.
+Na Danger Zone também tem as opções de, mudar a visibilidade do repositório, desabilitar as regras de proteção de branch, transferencia de dono e arquivar o repositório.
+
+Por Padrão, ao criar um novo repositório, o GitHub exibe o arquivo Readme.md na página inicial.
+
+git clone "endereço do repositório http ou ssh"
+  - Clona o repositório localmente, ***Ao clonar ele é colocado dentro de uma pasta!***
+  - A pasta oculta .git é criada automaticamente, e o histórico de commits é importado junto.
+
+git push
+  - Envia as alterações do repositório local para o remoto
+  - Existe o botão de "Sync Changes" no vscode, mas não é recomendado, melhor usar a linha de comando
+
+Após o git push, se for necessário gerar um token, precisa ir em:
+  - Settings, developer settings, personal access tokens, tokens, generate new token
+
+***IMPORTANTE***
+Agora o GitHub não aceita mais password, então é necessário o username do github "stephantotti" e o token gerado.
+Para não precisar digitar username e token em todo push, digite o comando abaixo primeiro:
+git config --global credential.helper store
+
+É possível ver o histórico de commits no github, embaixo do Code em verde, onde se copia o repositório para se clonar
+O hash de cada commit aparece se deixar o mouse em cima, ou ao clicar nele, se ve pelo final da url
+
+Em cada arquivo no GitHub, ao clicar nele, existe a sessão "Blame", que mostra todo o histórico de alterações feitas no arquivo
+
+É possível editar/adicionar arquivos diretamente no GitHub e realizar um commit também.
+
+git pull
+  - Traz as alterações que existem no repositório remoto para o repositório local
+
+Para criar um repositório local e enviá-lo ao GitHub remotamente, é necessário criar um commit primeiro!
+É necessário ir até o GitHub e criar um novo repositório.
+Se já tem criado o README.md, só é necessário os comandos a seguir:
+git branch -M main (renomeia a branch atual para main)
+git remote add origin https://github.com/stephantotti/segundo_remoto.git (conecta o projeto local ao github, dando ao repositório remoto o apelido de origin)
+git push -u origin main (O push é o último a ser executado) // -u = set upstream, cria um vinculo entre a branch local main e a branch remota origin/main
+* Geralmente o que se tem origin no nome faz referencia ao repositório remoto
+
+***IMPORTANTE***
+  - Não é recomendado criar branches no browser
+  - Não é recomendado alterar arquivos diretamente pelo GitHub
+  - Não realizar merge sem um code review, isso pode gerar bugs
+  - Não fazer a deleção de branches sem ter a certeza absoluta que não precisará mais dela futuramente
+  - Resolver conflitos de merge na console do GitHub também não é recomendado (usar VSCode)
+
+git fetch
+  - Mostra as alterações no repositório remoto em relação ao local, mas não aplica as mudanças, só o git pull faz isso (tem um git fetch junto)
+  - Esse comando por exemplo, baixa as branches novas, mas se houver alteração em uma branch remota que você já tem localmente, ele não atualiza nada
+
+git push -u origin "nome da branch" (geralmente o mesmo nome da branch local) // -u = set upstream
+  - Ao criar uma nova branch, é necessário o comando acima completo, não apenas o git push, pra identificar ao git remotamente em qual branch ele vai enviar e coletar alterações
+  - Ao se criar uma nova Branch, ela carrega todas as informações, arquivos e commits da Branch de origem (a partir da branch X)
+  - No GitHub é possível ver as informações behind | ahead, que informa como a branch está em relação a main/master ou outroas branches (commits)
+
+***IMPORTANTE***
+O Git não está configurado para reconhecer pastas (nem pastas vazias), apenas arquivos.
+Porém, pode haver necessidade de criar porjetos com inúmeras pastas começando do zero, para isso, dentro da pasta se cria um arquivo chamado .gitkeep
+E após fazer o push para o repositório remoto e criar algum outro arquivo dentro da pasta, o .gitkeep pode ser apagado como boa prática.
+
+git branch -m "nome antigo" "nome novo" // -m = modify
+  - Alterar o nome da branch escolhida
+  - Pode-se alterar o nome de qualquer branch estando na master/main
+  - Apenas alterar o nome no repositório local e no remoto, deixando eles iguais, não os sincroniza.
+  - Para corrigir o problema acima, é necessário usar o comando git fetch origin
+  - Para confirmar se o procedimento deu certo, execute o comando: git branch -u origin/"nome da branch remota" "nome da branch local"
+  - git remote prune origin = Remove referências locais a branches remotos que já foram deletadas no repositório remoto.
+  - git fetch --prune origin = além de limpar, o fetch também baixa atualizações

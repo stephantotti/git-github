@@ -1,0 +1,18 @@
+Para adicionar colaboradores ao projeto é necessário ir em:
+Settings > Collaborators > add people (precisa ter conta no github)
+Somente o Admin do repositório pode adicionar pessoas.
+Os outros colaboradores precisam aceitar o convite, só ir na caixa de mensagens e aceitar.
+Após aceitar o convite, podem realizar o git clone.
+Os colaboradores convidados não tem acesso a aba Settings.
+
+GitFlow é baseado na criação de branches para cada tipo de desenvolvimento
+
+Trunk Based
+  - Conceito de que todo mundo vai trabalhar na mesma branch
+
+Para um colaborador fazer a junção das suas alterações na branch em que trabalha para a branch principal, é necessário fazer um pull request
+Pull request é um pedido de revisão e avaliação(feita por um administrador), para se fazer um merge para a branch main. (Pode ser feito pela console ou linha de comando)
+
+Worktree = Sequencia de uma branch feita a partir da outra, e não todas a partir da main.
+
+Após os pull requests e merges forem feitos, todos os colaboradores precisam fazer um git pull na main, para atualizar seu repositório local.

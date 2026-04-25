@@ -1,0 +1,21 @@
+# Esté é apenas um comentário do gitignore.
+
+/.env # Para ignorar o arquivo que está na raiz do projeto se usa / antes do nome do arquivo, caso contrário, ele irá ignorar todos os arquivos com esse nome em qualquer pasta do projeto
+/build_test.json
+*.json # Para ignorar todos os arquivos com a extensão .json - se tiver a / antes do nome do arquivo, irá ignorar apenas os arquivos.json que estão na raiz do projeto
+helper_* # Para ignorar todos os arquivos que começam com helper_ e tem qualquer extensão, ou seja, o * é um curinga para qualquer sequência de caracteres (verificar case sensitive)
+/scripts/functions/basic_functions.js
+/scripts/helpers/helper_*
+!/scripts/helpers/helper_2.js # Para não ignorar o arquivo helper_2.js, mesmo que ele comece com helper_ e tenha a extensão .js, ou seja, o ! é para negar a regra de ignorar o arquivo
+# node_modules/ # Para ignorar a pasta node_modules e todo o seu conteúdo
+# Para ignorar apenas os arquivos dentro da pasta node_modules, mas não a pasta em si - comando da linha 12
+/node_modules/* 
+!/node_modules/axios
+
+Existe no Source Control a opção de adicionar o arquivo no .gitignore, botão direito no arquivo "add to .gitignore"
+
+git rm --cached "nome do arquivo"
+  - Remove arquivos já rastreados pelo repositório do git
+
+git restore --staged "nome do arquivo"
+  - Restaura o arquivo para a área de staging.

@@ -1,0 +1,12 @@
+GitHub Actions
+é uma forma de criar pipelines no github, que permite automatizar fluxos de trabalho (build,testes,deploy, etc), diretamente no repositório remoto, sendo acionados por eventos como push, pull request ou agendamento.
+É uma funcionalidade de repositório
+Sempre há uma configuração a ser efetuada, se clica no botão configure da action, não tem apply direto.
+Um commit vai junto com a acction ao ser aplicada
+Necessário um git pull para atualizar o repositório local com a action
+
+WorkFlow
+  - Um Workflow é um conjunto de ações que vão ser executadas automaticamente em resposta a triggers
+  - É definido através de um YAML
+
+O github cria uma pasta .github/workflows/"nome da action"

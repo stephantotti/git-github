@@ -1,0 +1,42 @@
+Uma Tag fica associada a um commit, e uma Release fica associada a uma Tag.
+Release = É a forma oficial de entregar uma versão do seu software ao mundo.
+Ex de nome de Tag para a Release: v1.0.0
+No GitHub não é possível criar tags de forma direta, apenas pelo git. No GitHub apenas releases podem ser criadas
+É possível fazer download do Source Code das releases
+Também é possível comparar uma Release(realidade do github) com a outra através das Tags(realidade do git)
+Ao eliminar uma Release ou uma Tag, o recurso associado não é eliminado.
+O fluxo é: Se criam os commits na branch main até se decidir que aquele ponto é uma versão, depois se criam as Tags e a Release.
+
+git fetch --tags
+  - Traz as tags do repositório remoto para seu ambiente local
+
+git tag
+  - Lista as tags locais
+
+git tag "nome da tag"
+  - Cria uma nova tag
+
+git show "nome da tag"
+  - Mostra a tag em sua versão detalhada
+
+git push origin "nome da tag"
+  - Envia a tag local para o repositório remoto
+
+A partir desse ponto, a tag pode ser selecionada por uma nova release no github
+
+Além das tags comuns, existem as Tags Anotadas, que são Tags onde se é possível anexar muito mais informação.
+
+git tag -a "nome da tag" -m "mensagem 1" -m "mensagem2" -m "mensagem 3"
+  - Cria uma tag anotada
+
+git tag -d "nome da tag"
+  - Deleta a tag selecionada localmente
+
+git push origin --delete "nome da tag"
+  - Deleta a tag do repositório remoto
+
+Para deletar uma tag no github, é necessário deletar a release que ela está associada antes.
+
+git fetch --prune origin
+git tag -d "nome da tag"
+  - Sequencia de comandos para sincronizar as tags locais e remotas e deletar a tag selecionada.

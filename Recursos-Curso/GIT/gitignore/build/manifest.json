@@ -1,0 +1,5 @@
+{
+  "name": "build-manifest",
+  "version": "1.0.0",
+  "files": ["main.bundle.js", "vendor.bundle.js", "styles.css"]
+}
