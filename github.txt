@@ -1,5 +1,7 @@
 No github, create repository ou create project é a mesma coisa.
 Ao criar um repositório, além do nome, também se escolhe se será público ou privado, se vai adicionar um arquivo ReadMe, um .gitignore e alguma licença.
+***IMPORTANTE***
+Ao criar o repositório remoto, se escolher criar um REadme.md ou um .gitignore, será necessário fazer a sincronia com o repositório local devido ao commit criado automaticamente
 
 Após criar o repositório, dentro dele:
 
